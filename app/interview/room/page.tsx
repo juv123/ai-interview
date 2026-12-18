@@ -5,7 +5,7 @@ import type { Turn } from "@/lib/types";
 
 const SILENCE_MS = 7000; // wait this long after you stop talking before the answer is sent
 const MAX_RESTARTS = 12; // auto-resume if the browser stops listening early
-
+//ai status:
 type Phase = "ready" | "speaking" | "listening" | "thinking" | "saving" | "error";
 
 function errText(e: any): string {
