@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { @apply bg-slate-950 text-slate-100 antialiased; }
+input, select { @apply bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 w-full outline-none; }
+input:focus, select:focus { @apply border-blue-500 ring-1 ring-blue-500; }
