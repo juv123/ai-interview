@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { clamp, normalize } from "../lib/feedback";
-
+//for testing
 describe("clamp", () => {
   it("keeps scores between 0 and 100", () => {
     expect(clamp(150)).toBe(100);
