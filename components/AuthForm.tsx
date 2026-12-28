@@ -28,10 +28,16 @@ export default function AuthForm() {
         router.refresh();
       }
     } else {
+      const normalizedFullName = fullName.trim();
+      if (!normalizedFullName) {
+        setError("Full name is required.");
+        setLoading(false);
+        return;
+      }
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
-        options: { data: { full_name: fullName } },
+        options: { data: { full_name: normalizedFullName, name: normalizedFullName } },
       });
       if (error) setError(error.message);
       else if (data.session) {
@@ -49,7 +55,14 @@ export default function AuthForm() {
     <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-4 p-8 bg-slate-900 rounded-xl border border-slate-800">
       <h1 className="text-2xl font-semibold">{mode === "signin" ? "Sign in" : "Create your account"}</h1>
       {mode === "signup" && (
-        <input placeholder="Full name" value={fullName} onChange={(e) => setFullName(e.target.value)} required />
+        <input
+          name="name"
+          autoComplete="name"
+          placeholder="Full name"
+          value={fullName}
+          onChange={(e) => setFullName(e.target.value)}
+          required
+        />
       )}
       <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
       <input type="password" placeholder="Password (min 6 characters)" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} required />

@@ -117,6 +117,12 @@ export default function InterviewRoom() {
     try { recRef.current?.stop(); } catch {}
   }
 
+  function stopInterview() {
+    activeRef.current = false;
+    stopListening();
+    router.push("/dashboard");
+  }
+
   function listen(fresh = true) {
     if (!activeRef.current) return;
     setPhase("listening");
@@ -233,10 +239,14 @@ export default function InterviewRoom() {
 
   return (
     <div className="max-w-2xl mx-auto p-6 md:p-10">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-semibold">Interview in progress</h1>
-        <span className="text-sm text-slate-400">{status[phase]}</span>
+      <div className="mb-6 flex items-center justify-between gap-3">
+        <button type="button" onClick={() => router.push("/interview/setup")} className="text-sm text-slate-400 hover:text-slate-200">← Back</button>
+        <div className="flex items-center gap-3">
+          <span className="text-sm text-slate-400">{status[phase]}</span>
+          <button type="button" onClick={stopInterview} className="rounded-lg border border-red-800 px-3 py-2 text-sm font-medium text-red-300 hover:bg-red-950">Stop interview</button>
+        </div>
       </div>
+      <h1 className="mb-6 text-2xl font-semibold">Interview in progress</h1>
 
       <div className="h-96 overflow-y-auto space-y-3 p-4 bg-slate-900 rounded-xl border border-slate-800">
         {lines.length === 0 && <p className="text-slate-500 text-sm">The conversation will appear here.</p>}
